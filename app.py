@@ -1,13 +1,18 @@
 import gradio as gr
 from rag_chain import ask
 
-#Funció chats
 def chat(message, history):
-    return ask(message)
+    try:
+        response = ask(message)
+        return response  # Gradio gestiona el historial automáticamente
+    except Exception as e:
+        return f"Error: {str(e)}"
 
-#UI
-gr.ChatInterface(
+demo = gr.ChatInterface(
     fn=chat,
-    title="HotelMar Assistant (RAG)",
-    description="Assistent intel·ligent del hotel amb IA local (Ollama + RAG)"
-).launch()
+    title="🏨 HotelMar Assistant",
+    description="Asistente inteligente del hotel con IA local (Ollama + RAG)"
+)
+
+if __name__ == "__main__":
+    demo.launch()
