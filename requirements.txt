@@ -1,7 +1,10 @@
 langchain
+langchain-classic
 langchain-community
 langchain-chroma
+langchain-huggingface
 langchain-ollama
+langchain-text-splitters
 chromadb
 gradio
 sentence-transformers
